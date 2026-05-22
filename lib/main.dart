@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'quote.dart';
+import 'package:intl/intl.dart';
+
 void main() => runApp(MaterialApp(
   home: QuoteList(),
 ));
@@ -14,9 +16,9 @@ class QuoteList extends StatefulWidget {
 class _QuoteListState extends State<QuoteList> {
 
   List<Quote> quotes = [
-    Quote(text: 'Be yourself; everyone else is already taken', author: 'Oscar Wilde'),
-    Quote(text: 'I have nothing to declare except my genius', author: 'Oscar Wilde'),
-    Quote(text: 'The truth is rarely pure and never simple', author: 'Oscar Wilde')
+    Quote(text: 'Be yourself; everyone else is already taken', author: 'Oscar Wilde',createdAt: DateTime(1854,10,16),likes: 0),
+    Quote(text: 'I have nothing to declare except my genius', author: 'Oscar Wilde',createdAt: DateTime(1882,1,3),likes: 0),
+    Quote(text: 'The truth is rarely pure and never simple', author: 'Oscar Wilde',createdAt: DateTime(1895,2,14), likes: 0)
   ];
 
   Widget quoteTemplate(quote){
@@ -40,6 +42,39 @@ class _QuoteListState extends State<QuoteList> {
               fontSize: 14,
               color: Colors.grey[800]
             ),
+          ),
+
+          SizedBox(height: 10,),
+
+          Text(
+            DateFormat('MMM d, yyyy').format(quote.createdAt),
+            style: TextStyle(
+                fontSize: 14,
+                color: Colors.grey[800]
+            ),
+          ),
+
+          SizedBox(height: 10,),
+
+
+          Row(
+            children: [
+              IconButton(
+                  onPressed: (){
+                    setState(() {
+                      quote.likes += 1;
+                      print(quote.likes);
+                    });
+                  },
+                  icon: Icon(Icons.thumb_up_sharp)),
+              Text(
+                quote.likes.toString(),
+                style: TextStyle(
+                    fontSize: 14,
+                    color: Colors.grey[800]
+                ),
+              ),
+            ],
           )
         ],
       ),
